@@ -1,0 +1,6 @@
+[
+  { "id": "clerk-001", "name": "Siti Nurhaliza", "status": "active" },
+  { "id": "clerk-002", "name": "Wong Mei Ling", "status": "active" },
+  { "id": "clerk-003", "name": "Rajesh Kumar", "status": "away" },
+  { "id": "clerk-004", "name": "Nurul Aina", "status": "active" }
+]

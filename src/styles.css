@@ -1,0 +1,177 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-calm: var(--calm);
+  --color-calm-foreground: var(--calm-foreground);
+  --color-stone: var(--stone);
+
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marble-in: marble-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marble-expand: marble-expand 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-signal-pulse: signal-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-soft: fade-soft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-paw-settle: paw-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-flagged-glow: flagged-glow 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-stamp-in: stamp-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+:root {
+  --radius: 0.5rem;
+
+  /* Warm off-white base */
+  --background: oklch(0.965 0.004 80);
+  --foreground: oklch(0.22 0.012 70);
+
+  --card: oklch(0.985 0.003 80);
+  --card-foreground: oklch(0.22 0.012 70);
+  --popover: oklch(0.985 0.003 80);
+  --popover-foreground: oklch(0.22 0.012 70);
+
+  --primary: oklch(0.24 0.012 70);
+  --primary-foreground: oklch(0.97 0.004 80);
+
+  --secondary: oklch(0.93 0.006 80);
+  --secondary-foreground: oklch(0.28 0.012 70);
+
+  --muted: oklch(0.94 0.005 80);
+  --muted-foreground: oklch(0.52 0.012 70);
+
+  --accent: oklch(0.91 0.008 75);
+  --accent-foreground: oklch(0.25 0.012 70);
+
+  --destructive: oklch(0.42 0.14 22);
+  --destructive-foreground: oklch(0.98 0.004 80);
+
+  --border: oklch(0.88 0.006 80);
+  --input: oklch(0.88 0.006 80);
+  --ring: oklch(0.42 0.14 22);
+
+  /* Deep wine crimson, used only for cases needing human attention. */
+  --signal: oklch(0.42 0.14 22);
+  --signal-foreground: oklch(0.98 0.004 80);
+
+  /* Muted calm sage for resolved/approved. */
+  --calm: oklch(0.56 0.045 155);
+  --calm-foreground: oklch(0.98 0.004 80);
+
+  --stone: oklch(0.62 0.008 75);
+}
+
+@keyframes marble-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marble-expand {
+  0% { opacity: 0; max-height: 0; transform: translateY(-4px); }
+  100% { opacity: 1; max-height: 1200px; transform: translateY(0); }
+}
+
+@keyframes signal-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--signal) 35%, transparent); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--signal) 0%, transparent); }
+}
+
+@keyframes fade-soft {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes paw-settle {
+  0% { opacity: 0; transform: scale(0.6) translateY(-4px); }
+  40% { opacity: 1; transform: scale(1.05) translateY(0); }
+  100% { opacity: 0.85; transform: scale(1) translateY(0); }
+}
+
+@keyframes flagged-glow {
+  0%, 100% {
+    box-shadow:
+      inset 3px 0 0 0 color-mix(in oklab, var(--signal) 70%, transparent),
+      0 0 0 0 color-mix(in oklab, var(--signal) 0%, transparent);
+  }
+  50% {
+    box-shadow:
+      inset 3px 0 0 0 color-mix(in oklab, var(--signal) 95%, transparent),
+      0 0 0 6px color-mix(in oklab, var(--signal) 8%, transparent);
+  }
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.4); }
+  60% { opacity: 1; transform: rotate(-10deg) scale(0.96); }
+  100% { opacity: 0.92; transform: rotate(-8deg) scale(1); }
+}
+
+
+.marble-surface {
+  background:
+    radial-gradient(ellipse 120% 80% at 20% 0%, color-mix(in oklab, var(--foreground) 4%, transparent), transparent 60%),
+    radial-gradient(ellipse 100% 70% at 100% 100%, color-mix(in oklab, var(--foreground) 6%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--background), color-mix(in oklab, var(--background) 92%, var(--foreground)));
+}
+
+.marble-card {
+  background:
+    linear-gradient(180deg, var(--card), color-mix(in oklab, var(--card) 94%, var(--foreground)));
+}
+
+.marble-grain {
+  position: relative;
+}
+.marble-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+}
